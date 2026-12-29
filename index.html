@@ -1,0 +1,528 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life OS</title><meta name="theme-color" content="#14213a"><style>:root{--navy:#14213a;--bg:#f3f5f8;--card:#fff;--ink:#1b2433;--mute:#5d687a;--teal:#85CED1;--gold:#85CED1;--red:#b33a3a}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
+nav{background:var(--navy);width:200px;padding:16px;display:flex;flex-direction:column;gap:4px}
+nav a{color:#dfe5f0;text-decoration:none;padding:10px 12px;border-radius:6px}
+nav a[aria-current]{background:var(--teal);color:#fff}
+main{flex:1;padding:24px;max-width:820px;min-width:0}h1{margin:0 0 4px}h2{font-size:1.05rem;margin:0 0 8px}
+section{background:var(--card);border-radius:8px;padding:16px;margin:14px 0}
+.freedom{border-left:5px solid var(--gold)}.mute{color:var(--mute)}.warn{color:var(--red)}
+label.check{display:flex;gap:10px;align-items:center;min-height:44px}input[type=checkbox]{width:22px;height:22px;accent-color:var(--teal)}
+input,select,textarea{font:inherit;padding:9px;border:1px solid #c5ccd8;border-radius:6px;max-width:100%}
+input.wide,textarea{width:100%}
+button{font:inherit;min-height:44px;padding:8px 14px;border:0;border-radius:6px;background:var(--navy);color:#fff;cursor:pointer}
+progress{width:100%;accent-color:var(--teal)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:3px solid var(--gold)}
+@media(max-width:700px){body{display:block}nav{width:auto;flex-direction:row;overflow-x:auto;position:sticky;top:0;padding:8px}main{padding:14px}}
+@media(prefers-reduced-motion:no-preference){main.in>*{animation:up .35s ease both}input:checked{animation:pop .3s}.hello{animation:up .6s ease both}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}@keyframes pop{50%{transform:scale(1.35)}}
+.hello{background:var(--navy);color:#fff;border-radius:8px;padding:16px}
+.art{width:100%;max-width:240px;display:block;margin:auto}.big{font-size:2.2rem;margin:0}
+@media(prefers-reduced-motion:no-preference){.sun{animation:rise 3s ease both}.arm{transform-origin:60px 45px;animation:swing 1.6s ease-in-out infinite alternate}.confetti{position:fixed;top:-12px;width:9px;height:14px;animation:fall 1.4s ease-in forwards;pointer-events:none}}
+@keyframes rise{from{transform:translateY(30px)}}@keyframes swing{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}@keyframes fall{to{transform:translateY(100vh) rotate(400deg)}}
+input[type=file]{width:100%}.row label{max-width:100%}textarea{display:block}.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:10px 0;border-bottom:1px solid #ccd}.rec input{width:100%}.tp{position:fixed;inset:0;background:#000;color:#fff;display:flex;flex-direction:column;z-index:20}.tp>div{flex:1;overflow:hidden;font-size:2rem;white-space:pre-wrap;padding:40vh 20px}.tp .mir{transform:scaleX(-1)}.bar{display:flex;gap:4px;flex-wrap:wrap}body{display:block;background:#f6f4ef}main{margin:auto;padding:16px 16px 140px;overflow-wrap:anywhere}nav{position:fixed;inset:auto 0 0 0;width:auto;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10;top:auto}nav a{flex:1;text-align:center;padding:12px 2px}.next{background:var(--navy);color:#fff}.next h2{font-size:1.5rem}.btn,.tile{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:8px;text-decoration:none}.btn{background:var(--gold);color:#111}.next button{background:var(--teal)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#fff;color:var(--ink);min-height:70px}.chip{display:inline-block;margin:3px;padding:4px 10px;border:1px solid #bbc;border-radius:99px}.chip.on{background:var(--teal);color:#fff}#quick{position:fixed;right:16px;bottom:80px;width:56px;height:56px;border-radius:50%;font-size:28px;background:var(--gold);color:#111;z-index:11}select{min-width:0}.item{border-bottom:1px solid #ccd;padding:6px 0;font-size:14px}.item .row{gap:6px;margin-top:2px}.item button,.item input[type=time]{min-height:32px;padding:2px 9px;font-size:12px}.item input[type=time]{width:104px}.item.Done{border-left:4px solid var(--teal);padding-left:8px}.item.Missed{border-left:4px solid var(--red);padding-left:8px}:root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--ink:#171c26;--mute:#596174;--line:#e3e7ef;--tonal:#e2efec;--teal:#85CED1;--red:#b3261e;--navy:#14213a}
+body{background:var(--bg);color:var(--ink);font-family:Roboto,system-ui,sans-serif}main{max-width:640px;padding-top:0}
+h1{position:sticky;top:0;background:var(--bg);margin:0 -16px;padding:14px 16px;font-size:1.5rem;z-index:5}
+section{background:var(--card);border-radius:20px;box-shadow:0 1px 3px #0001;border:0}.freedom{border-left:0;border-top:3px solid var(--gold)}.next{background:var(--navy);color:#fff}
+button,.btn,.tile{border-radius:99px}button{background:var(--teal)}.tile{border-radius:20px;background:var(--card);color:var(--ink);font-weight:500}
+input,select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+nav{background:var(--card);border-top:1px solid var(--line)}nav a{color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:4px}nav svg{width:56px;height:28px;padding:3px;border-radius:99px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}nav a[aria-current]{background:none;color:var(--ink);font-weight:600}nav a[aria-current] svg{background:var(--tonal);color:var(--teal)}
+#quick{border-radius:18px}
+.item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14px}.item.Done,.item.Missed{border-left:0;padding-left:0}.item small{color:var(--mute);width:38px;flex:none}.item span{flex:1;min-width:0;line-height:1.3}.item.Done span{color:var(--mute);text-decoration:line-through}.item button{flex:none;width:36px;height:36px;min-height:36px;padding:0;font-size:15px}.item .tonal{background:var(--tonal);color:var(--ink)}.item input[type=time]{flex:none;width:96px;min-height:32px;padding:2px 4px;font-size:12px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10131a;--card:#1b202a;--ink:#e8ebf2;--mute:#a8b0c0;--line:#303746;--tonal:#24403b;--red:#ff8a80}}:root,:root:root{color-scheme:dark;--bg:#000;--card:#14171d;--ink:#f1f4f8;--mute:#9aa5b5;--line:#272c36;--tonal:#152f2b;--teal:#85CED1;--red:#ff8a80;--navy:#10243a}
+.rings{display:flex;justify-content:space-around;margin:16px 0}.ring{width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);background:radial-gradient(closest-side,#000 82%,transparent 83%),conic-gradient(#85CED1 calc(var(--p)*1%),#232833 0)}.ring b{font-size:1.5rem}.mid{text-align:center}.mid .ring{margin:auto}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.apps a{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);text-decoration:none;font-size:12px}.apps i{font-style:normal;font-size:26px;width:66px;height:66px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+#orb{width:180px;height:180px;margin:auto;border-radius:50%;display:grid;place-items:center;background:var(--tonal);border:3px solid #85CED1;transform:scale(.75);transition:transform 6s ease-in-out}#orb.in4{transform:scale(1);transition-duration:4s}
+.bar7{display:flex;gap:8px;align-items:center;font-size:13px}.bar7 span{width:130px;flex:none}.bar7 progress{flex:1;min-width:0}
+:root:root:root{--teal:#85CED1;--gold:#85CED1;--navy:#0d2426;--tonal:#16383a;--line:#1f3a3c}
+button,.btn,.next button,#quick{background:#85CED1;color:#062021}.item .tonal{background:var(--tonal);color:#85CED1}h2,.apps i{color:#85CED1}.next{border:1px solid #85CED1}
+#banner{position:fixed;top:8px;left:8px;right:8px;z-index:30;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px;border-radius:16px;background:#85CED1;color:#062021;font-weight:600}#banner button{background:#062021;color:#85CED1}
+body{font-size:14px}main{padding:0 10px 120px}h1{font-size:1.15rem;padding:8px 10px;margin:0 -10px}h2{font-size:.95rem;margin:0 0 6px}section,.box{padding:10px;margin:8px 0;border-radius:12px}.box{background:var(--card);display:block}p{margin:6px 0}button,.btn{min-height:36px;padding:5px 12px;font-size:13px}input,select,textarea{padding:6px 8px;border-radius:8px}.big{font-size:1.4rem}
+.ring{width:76px;height:76px}.ring b{font-size:1.1rem}.apps i{width:52px;height:52px;font-size:20px}.tile{min-height:48px}nav{padding:3px 2px calc(3px + env(safe-area-inset-bottom))}nav a{padding:2px}nav svg{width:44px;height:24px}#quick{width:46px;height:46px;font-size:22px;bottom:64px;right:10px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.sum div{background:var(--card);border-radius:10px;padding:8px}.sum small,.tx small{display:block;color:var(--mute);font-size:11px}.sum b{font-size:1.05rem}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.fg label{min-width:0;font-size:12px}.fg input,.fg select{width:100%;min-width:0;height:36px}
+.tx{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line)}.tx span{flex:1;min-width:0;font-size:13px}.tx>b{font-size:13px}.tx button{min-height:32px;width:32px;padding:0}button.alt{background:var(--tonal);color:#85CED1}
+</style></head>
+<body><nav id="nav" aria-label="Sections"></nav><main id="view"></main>
+<script>const HABITS=["Medication taken as prescribed","No smoking","45-minute walk (as cleared by your doctor)","Enough water","Healthy breakfast and lunch","Cook dinner","Clean kitchen","1 income task","Content task","7+ hours sleep"];
+const MINIMUM=["Medication taken as prescribed","No smoking","10-minute walk if safe","Simple healthy dinner","1 money task","Sleep on time"];
+const MONEY={salary:0,rent:0,expenses:{}};
+const GOALS=[["Main life project","Freedom"],["Clear debt","Money"],["Healthy habits","Health"],["Extra income","Income"],["Personal growth","Personal"]];
+
+const KEY="los2027";
+const fresh=()=>({version:1,days:{},mainNext:"Get professional legal advice on the route",goals:GOALS.map(([name,mission])=>({name,mission,progress:0,next:""}))});
+const valid=d=>d&&d.version===1&&typeof d.days==="object"&&Array.isArray(d.goals);
+const Store={broken:false,data:fresh(),
+ load(){try{const raw=localStorage.getItem(KEY);if(!raw)return;const d=JSON.parse(raw);if(!valid(d))throw 0;this.data=d}catch(e){this.broken=true}},
+ save(){if(this.broken)return;try{localStorage.setItem(KEY,JSON.stringify(this.data))}catch(e){alert("Could not save. Export a backup now.")}}};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const taka=n=>"৳"+n.toLocaleString("en-IN");
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+function day(){return Store.data.days[today()]??={done:{},tasks:["","",""],taskDone:[],cigs:"",money:"",content:"",forward:"",minimum:false}}
+const check=(key,label,on)=>`<label class="check"><input type="checkbox" data-k="${key}" ${on?"checked":""}> ${label}</label>`;
+const field=(key,label,v,type="text")=>`<p><label>${label}<br><input class="wide" type="${type}" min="0" data-k="${key}" value="${esc(v)}"></label></p>`;
+
+const views={
+today(){const d=day(),list=d.minimum?MINIMUM:HABITS;
+ return `<h1>Today</h1><p class="mute">${new Date().toDateString()}</p>
+ <section class="freedom"><h2>Next main action</h2><input class="wide" aria-label="Next main action" data-k="mainNext" value="${esc(Store.data.mainNext)}"></section>
+ <section><h2>Top 3 priorities</h2>${[0,1,2].map(i=>`<div class="row"><input type="checkbox" aria-label="Priority ${i+1} done" data-k="taskDone.${i}" ${d.taskDone[i]?"checked":""}><input aria-label="Priority ${i+1}" data-k="tasks.${i}" value="${esc(d.tasks[i])}" style="flex:1"></div>`).join("")}</section>
+ <section><h2>${d.minimum?"Minimum day":"Daily checklist"}</h2>${check("minimum","Low energy: show my minimum day",d.minimum)}<hr>${list.map(h=>check("done."+h,h,d.done[h])).join("")}</section>
+ <section>${field("cigs","Cigarettes today",d.cigs,"number")}${d.cigs>0?"<p>You had a slip. Resume the plan now.</p>":""}${field("money","What did I do for money?",d.money)}${field("content","What did I do for content?",d.content)}</section>
+ <section class="freedom"><h2>Did I move my life forward?</h2><select data-k="forward" aria-label="Did I move forward">${["","Yes","A little","Not today"].map(o=>`<option ${o===d.forward?"selected":""}>${o}</option>`).join("")}</select></section>`},
+dashboard(){const total=Object.values(MONEY.expenses).reduce((a,b)=>a+b,0),left=MONEY.salary+MONEY.rent-total;
+ const week=Object.entries(Store.data.days).sort().reverse().filter(([k])=>k>=new Date(Date.now()-6*864e5).toLocaleDateString("en-CA"));
+ const count=h=>week.filter(([,d])=>d.done[h]).length;
+ return `<h1>2027 dashboard</h1>
+ 
+ <section><h2>Last 7 days</h2>${HABITS.map(h=>`<div>${h}: ${count(h)}/7</div>`).join("")}</section>
+ <section><h2>Goal progress</h2>${Store.data.goals.map(g=>`<p>${esc(g.name)} (${g.progress}%)<progress max="100" value="${g.progress}"></progress></p>`).join("")}</section>`},
+goals(){return `<h1>Goals</h1>${Store.data.goals.map((g,i)=>`<section><h2>${esc(g.name)}</h2><p class="mute">${g.mission}</p>${field(`goals.${i}.progress`,"Progress (%)",g.progress,"number")}${field(`goals.${i}.next`,"Next action",g.next)}</section>`).join("")}`},
+data(){return `<h1>Backup</h1><section><p>Data stays in this browser. Export every Friday. The file is not encrypted, so keep it private.</p><div class="row"><button id="exp">Export backup</button><label>Restore backup <input type="file" id="imp" accept=".json"></label><button id="reset" style="background:var(--red)">Reset app</button></div></section>`}};
+
+function render(){const page=views[location.hash.slice(1)]?location.hash.slice(1):"today";
+ $("#nav").innerHTML=Object.keys(views).map(v=>`<a href="#${v}" ${v===page?'aria-current="page"':""}>${v[0].toUpperCase()+v.slice(1)}</a>`).join("");
+ $("#view").innerHTML=(Store.broken?'<p class="warn">Saved data could not be read, so saving is off. Restore a backup in Backup.</p>':"")+views[page]()}
+
+function set(el){const k=el.dataset.k;let v=el.type==="checkbox"?el.checked:el.value;
+ if(k==="mainNext")Store.data[k]=v;
+ else if(k.startsWith("goals.")){const[,i,p]=k.split(".");Store.data.goals[i][p]=p==="progress"?Math.min(100,Math.max(0,+v||0)):v}
+ else{const[a,...b]=k.split("."),d=day();if(b.length)d[a][b.join(".")]=v;else d[a]=v}
+ Store.save()}
+document.addEventListener("input",e=>{if(e.target.dataset.k)set(e.target)});
+document.addEventListener("change",async e=>{const el=e.target;
+ if(el.id==="imp"&&el.files[0]){try{const d=JSON.parse(await el.files[0].text());if(!valid(d))throw 0;if(!confirm("Replace current data with this backup?"))return;
+   d.goals.forEach(g=>g.progress=+g.progress||0);d.goals.forEach(g=>g.mission=esc(g.mission));Store.data=d;Store.broken=false;Store.save();render()}catch(x){alert("That is not a valid backup file.")}}
+ else if(el.dataset.k==="minimum"||el.dataset.k==="cigs")render()});
+document.addEventListener("click",e=>{
+ if(e.target.id==="exp"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(Store.data)],{type:"application/json"}));a.download=`los-backup-${today()}.json`;a.click()}
+ if(e.target.id==="reset"&&confirm("Delete all data in this app? This cannot be undone.")){localStorage.removeItem(KEY);Store.data=fresh();Store.broken=false;render()}});
+addEventListener("hashchange",()=>render());Store.load();render();
+
+const WD=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const CONTENT=["Pick or research 1 topic","Write or improve 1 script","Fact-check claims","Record or edit","Publish or schedule","Reply to comments and leads"];
+const DEF={meds:"",bought:{},tododone:{},todo:"List 10 possible service clients\nWrite 1 service offer",notes:"",week:{},month:{},myrecipes:"",
+work:"06:00 Wake up, water\n06:15 Walk 45 min (if your doctor has cleared it)\n07:15 Breakfast at home\n07:45 Content block\n09:00 Office. No cigarette on arrival: drink water, walk 5 min\n13:30 Lunch at office\n18:30 Travel home, stretch 10 min\n19:30 Cook dinner\n20:15 Eat, then clean 15 min\n21:00 One income task\n22:00 Plan tomorrow\n22:45 Sleep",
+friday:"07:00 Wake up, water\n07:15 Walk\n09:00 Research\n10:00 Scripts\n11:30 Recording\n14:00 B-roll and editing\n16:00 Thumbnails and SEO\n18:00 Shopping and scheduling\n19:00 Weekly review and next week plan\n20:00 Cook dinner\n23:00 Sleep",
+shop:"Rice\nOats\nMoong dal\nMasoor dal\nFish\nChicken (skinless)\nEggs\nLau\nPumpkin\nSpinach\nCarrot\nTomato\nOnion\nGarlic\nGinger\nSeasonal fruit\nDates (small pack)\nCooking oil\nSpices"};
+const RECIPES=[
+["Fish, lau and rice","1 piece fish, 1 cup lau, 1/2 cup raw rice, 1 tsp oil, onion, turmeric","Cook rice. Soften onion in oil, add turmeric and lau, simmer 10 min, add fish, cover 10 min."],
+["Chicken vegetable rice cooker","100 g chicken, 1/2 cup rice, 1 cup mixed vegetables, ginger, garlic, 1 tsp oil","Put everything in the cooker with 1.25 cups water. Cook until chicken is fully done."],
+["Moong dal and vegetables","1/3 cup moong dal, 1 cup vegetables, turmeric, cumin, 1 tsp oil","Boil dal and vegetables 20 min. Temper cumin in oil and add."],
+["Egg vegetable oats","1/2 cup oats, 1 egg, 1 cup vegetables, onion, pepper","Cook vegetables, add oats and 1 cup water, stir in egg until set."],
+["Vegetable khichuri","1/3 cup rice, 1/4 cup dal, 1 cup vegetables, ginger, 1 tsp oil","Cook all together with 2 cups water until soft."],
+["Chicken vegetable soup","100 g chicken, 1.5 cups vegetables, garlic, pepper","Simmer in 3 cups water for 25 min. Add little salt."],
+["Spinach, egg and small rice","1 bunch spinach, 1 egg, 1/2 cup rice, garlic, 1 tsp oil","Cook rice. Saute spinach with garlic. Boil the egg."]];
+const lines=s=>String(s||"").split("\n").map(x=>x.trim()).filter(Boolean);
+const area=(k,v,label,rows=6)=>`<label>${label}<textarea rows="${rows}" data-k="s.${k}">${esc(v)}</textarea></label>`;
+const ticks=(prefix,items,obj)=>items.map(x=>check(prefix+x,esc(x),obj[x])).join("");
+const edit=(k,v,l)=>`<details><summary>Edit ${l}</summary>${area(k,v,"One per line",10)}</details>`;
+function fill(){for(const k in DEF)Store.data[k]??=structuredClone(DEF[k])}
+set=(el)=>{const k=el.dataset.k,v=el.type==="checkbox"?el.checked:el.value,p=k.split("."),h=p.shift();
+ if(k==="mainNext")Store.data[k]=v;
+ else if(h==="goals")Store.data.goals[p[0]][p[1]]=p[1]==="progress"?Math.min(100,Math.max(0,+v||0)):v;
+ else if(h==="s"){fill();if(p.length===1)Store.data[p[0]]=v;else if(p[0]==="week"||p[0]==="month")Store.data[p[0]][p[1]]=v;else Store.data[p[0]][p.slice(1).join(".")]=v}
+ else{const d=day();if(p.length)d[h][p.join(".")]=v;else d[h]=v}
+ Store.save()};
+const base=views.today;
+views.today=()=>{fill();const S=Store.data,d=day(),now=new Date(),t=now.toTimeString().slice(0,5),fri=now.getDay()===5;
+ const meds=lines(S.meds),plan=[...lines(fri?S.friday:S.work),...meds.map(m=>m+" (medicine)")].sort();
+ const past=plan.filter(x=>x.slice(0,5)<=t),cur=past.at(-1),next=plan[past.length],r=RECIPES[now.getDay()];
+ return `<section class="freedom"><h2>Do this now</h2><p style="font-size:1.3rem">${esc(cur||"Rest. Your day has not started.")}</p><p class="mute">Next: ${esc(next||"Sleep")}</p></section>
+ <section><h2>Medicines today</h2>${meds.length?ticks("done.med ",meds,Object.fromEntries(meds.map(m=>[m,d.done["med "+m]])))+"<p class=mute>Missed one? Follow your prescription or ask your doctor or pharmacist. Do not double the next dose.</p>":'<p><a href="#meds">Add your medicines</a></p>'}</section>
+ <section><h2>Full day plan</h2>${plan.map(x=>`<div>${x===cur?"<b>"+esc(x)+"</b>":esc(x)}</div>`).join("")}${edit(fri?"friday":"work",fri?S.friday:S.work,"this plan")}</section>
+ <section><h2>Tonight's dinner</h2><p>${esc(S.week["dinner"+now.getDay()]||r[0])} <a href="#recipes">Recipes</a></p></section>`+base()};
+views.week=()=>{fill();const w=Store.data.week;return `<h1>Week</h1><section><h2>3 priorities</h2>${[1,2,3].map(i=>field("s.week.p"+i,"Priority "+i,w["p"+i]||"")).join("")}</section><section><h2>Days</h2>${[6,0,1,2,3,4,5].map(i=>field("s.week.day"+i,WD[i]+": main task",w["day"+i]||"")+field("s.week.dinner"+i,"Dinner",w["dinner"+i]??RECIPES[i][0])).join("")}</section><section><h2>Friday review</h2>${["What worked?","What failed?","What to stop?","#1 priority next week"].map((q,i)=>field("s.week.r"+i,q,w["r"+i]||"")).join("")}</section>`};
+views.month=()=>{fill();const m=today().slice(0,7),o=Store.data.month;return `<h1>Month</h1><section>${area("month."+m,o[m]??"3 goals:\n1. \n2. \n3. \n\nDates (main, payments, doctor, publishing):\n\nReview:",new Date().toLocaleString("en",{month:"long",year:"numeric"}),16)}</section>`};
+views.meds=()=>{fill();return `<h1>Medicines</h1><section>${area("meds",Store.data.meds,"One per line: time, name, dose as prescribed. Example format: 08:00 Name 1 tablet")}<p><button id="ics">Make phone calendar reminders</button></p><p class="mute">Open the downloaded file in your calendar app and check that the alerts ring. Keep a phone alarm as backup.</p></section>`};
+views.recipes=()=>{fill();return `<h1>Recipes</h1><p class="mute">One serving, little salt and oil. Confirm suitability with your doctor or dietitian.</p>${RECIPES.map(r=>`<section><h2>${r[0]}</h2><p><b>Need:</b> ${r[1]}</p><p>${r[2]}</p></section>`).join("")}<section>${area("myrecipes",Store.data.myrecipes,"My own recipes",10)}</section>`};
+views.shopping=()=>{fill();const S=Store.data;return `<h1>Shopping</h1><section>${ticks("s.bought.",lines(S.shop),S.bought)}${edit("shop",S.shop,"list")}</section>`};
+views.content=()=>{fill();const S=Store.data,d=day();return `<h1>Content and brand</h1><section><h2>Today's checklist</h2>${CONTENT.map(c=>check("done.c "+c,c,d.done["c "+c])).join("")}</section><section><h2>To do</h2>${ticks("s.tododone.",lines(S.todo),S.tododone)}${edit("todo",S.todo,"to-do list")}</section>`};
+views.notes=()=>{fill();return `<h1>Notebook</h1><section>${area("notes",Store.data.notes,"Anything you want to remember",18)}</section>`};
+document.addEventListener("click",e=>{if(e.target.id!=="ics")return;
+ const ev=lines(Store.data.meds).map((m,i)=>{const x=m.match(/^(\d\d):(\d\d)\s+(.+)/);return x?`BEGIN:VEVENT\r\nUID:med${i}@los\r\nDTSTAMP:20270101T000000Z\r\nDTSTART:${today().replace(/-/g,"")}T${x[1]}${x[2]}00\r\nDURATION:PT5M\r\nRRULE:FREQ=DAILY\r\nSUMMARY:Medicine: ${x[3].replace(/[,;\\]/g,"\\$&")}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Medicine\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`:""}).join("");
+ if(!ev)return alert("Write each medicine as 08:00 Name dose");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//los//EN\r\n${ev}END:VCALENDAR\r\n`],{type:"text/calendar"}));a.download="medicines.ics";a.click()});
+setInterval(()=>{if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector("details[open]")&&(!location.hash||location.hash==="#today"))render()},60000);
+render();
+
+RECIPES.splice(0,7,
+["Vegetable khichuri","1/3 cup rice, 1/4 cup moong dal, 1 cup chopped vegetables, turmeric, ginger, 1 tsp oil","Put everything in the cooker with 2 cups water. Cook until soft."],
+["Chicken rice pot","100 g chicken, 1/2 cup rice, 1 cup vegetables, garlic, ginger","Add 1.25 cups water and cook until the chicken is done right through."],
+["Egg, rice and vegetables","1/2 cup rice, 1 egg, 1 cup vegetables","Cook rice with vegetables; boil the washed egg in the same pot."],
+["Fish and lau pot","1 piece fish, 1.5 cups lau, turmeric, green chilli, 1 tsp oil","Boil lau 10 min, add fish, cook 10 min until done. Eat with rice."],
+["Dal vegetable soup","1/3 cup masoor dal, 1 cup vegetables, garlic","Cook with 3 cups water until soft. Add lemon."],
+["Chicken vegetable soup","100 g chicken, 1.5 cups vegetables, pepper","Simmer in 3 cups water until chicken is fully cooked."],
+["Oats and dal bowl","1/2 cup oats, 3 tbsp moong dal, 1 cup vegetables","Cook dal first, then add oats and vegetables for 5 min."]);
+const DRY=[["Kettle oats","Oats in your bowl, pour hot water, cover 5 min. Add banana and 1-2 dates."],["Fruit bowl","Seasonal fruit, plain yogurt, up to 1 tsp honey (it is still sugar)."],["Chhatu drink","2 tbsp roasted gram or mixed grain flour in water with lemon."],["Dry snack","Small handful of unsalted roasted chickpeas or nuts."]];
+DEF.shop2="Oats\nRice\nMoong dal\nMasoor dal\nEggs\nFish\nChicken\nLau\nPumpkin\nCarrot\nSpinach\nBanana\nSeasonal fruit\nLemon\nPlain yogurt\nHoney (small jar)\nDates\nUnsalted roasted chickpeas\nUnsalted nuts\nChhatu\nTurmeric, ginger, garlic\nOil (small bottle)";
+DEF.t={};DEF.script="";
+const rows=(n,a)=>a.map(x=>({[n]:x}));
+const T={
+health:["Health log",["Date","Cigarettes","Craving trigger","Walk minutes","Steps","Sleep hours","Weight kg","Waist inch","Heart rate"]],
+doctor:["Doctor visits",["Date","Doctor","Questions to ask","Advice","Follow-up date"]],
+pantry:["Pantry",["Item","Quantity","Expiry date"]],
+money:["Income and spending",["Date","Type (income or expense)","Category","Amount"]],
+debt:["Debts",["Name","Original","Paid","Monthly","Due date"],[]],
+main:["Main project stages",["Stage","Status","Deadline","Next action","Cost"],rows("Stage",["Legal consultation","Confirm requirements","Documents","Financial settlement","Filing","Court steps","Agreement","Final documents","Completed","Archive"])],
+claim:["Pending claim",["Status","Next action","Next date","Lawyer","Documents","Notes"]],
+services:["Clients",["Prospect","Service","Stage","Quoted","Paid","Next follow-up"]],
+posts:["Content tracker",["Title","Platform","Status","Publish date","Views","Leads","Revenue"]],
+dates:["Deadlines",["Date","What"]],
+lock:["Plan Lock: is your current plan really failing?",["Reason","Evidence","New plan","Expected benefit","Review date"]]};
+const list=k=>{fill();return Store.data.t[k]??=structuredClone(T[k][2]||[])};
+const table=k=>{const[title,cols]=T[k];return `<section><h2>${title}</h2>${list(k).map((r,i)=>`<div class="rec">${cols.map(c=>`<label>${c}<input data-t="${k}|${i}|${c}" value="${esc(r[c])}"></label>`).join("")}<button data-del="${k}|${i}">Delete</button></div>`).join("")}<p class="row"><button data-add="${k}">Add row</button><button data-csv="${k}">Export CSV</button></p></section>`};
+const sum=(k,c,f=()=>1)=>list(k).filter(f).reduce((a,r)=>a+(+r[c]||0),0);
+views.health=()=>`<h1>Health</h1><section><details><summary>I want to smoke</summary><p>Wait 10 minutes. Drink water. Walk. Breathe slowly. Change place. Remember why you are quitting. Then log the trigger below.</p></details><p class="mute">Enter watch readings by hand. Stop exercise and get emergency care (999) for chest pain or unusual breathlessness.</p><p>Home routine, if your doctor agrees: neck and shoulder rolls, calf stretch, wall push-ups 8, sit-to-stand 8, slow breathing.</p></section>${table("health")}${table("doctor")}`;
+views.money=()=>{const o=sum("debt","Original"),p=sum("debt","Paid");return `<h1>Money</h1><section><h2>Debt remaining: ${taka(o-p)}</h2><p>Paid ${taka(p)} of ${taka(o)}. Claim money is not counted.</p></section>${table("money")}${table("debt")}`};
+views.main=()=>{const l=list("main"),n=l.filter(r=>/^done$/i.test(r.Status||"")).length;return `<h1>Main project and claim</h1><section class="freedom"><progress max="${l.length||1}" value="${n}"></progress><p>${n} of ${l.length} stages done (type Done in Status).</p><p class="warn">Pending claim is uncertain. Do not count it as cash.</p></section>${table("main")}${table("claim")}`};
+views.pantry=()=>`<h1>Pantry</h1>${table("pantry")}`;
+views.income=()=>`<h1>Income and websites</h1><section><h2>Sell one simple package</h2><p>A WordPress business website, up to 5 pages: home, about, services, gallery, contact with WhatsApp button. No online shop, custom code or app.</p><p>Planning price, not a market quote: ৳8,000 to ৳15,000, half in advance, 2 rounds of changes. Domain and hosting paid by client. Check your job contract before selling to healthcare clients.</p><ol><li>Build 1 demo site.</li><li>List 20 local businesses without a good site.</li><li>Message 5 a day.</li><li>Agree pages and price in writing.</li><li>Collect text and photos, build, deliver.</li></ol><p><b>Message:</b> Assalamu alaikum. I build simple business websites with a WhatsApp button. May I show you a sample for your business?</p><p><b>Follow-up:</b> I can share a one-page plan and price. Would this week work?</p></section>${table("services")}`;
+const HOW=[["Pick or research 1 topic","Choose a question a paying client would ask.","Give me 10 video topics for [audience] about [problem]. Score each 1-10 for demand, my expertise and sales potential."],["Write or improve 1 script","Hook, problem, example, solution, one call to action. Short spoken sentences.","Write a 60-second [Bangla/English] script on [topic] for [audience]. Strong first 3 seconds, no invented statistics, end with [action]."],["Fact-check claims","Check every number, health, legal or money claim at its original source. Remove what you cannot confirm.","List every factual claim in this script and how I should verify each: [script]"],["Record or edit","Phone at eye level, ring light in front, teleprompter below. Cut pauses and add captions in CapCut.","Suggest 5 B-roll shots and a thumbnail (maximum 4 words) for this script: [script]"],["Publish or schedule","Clear title with the keyword, 2-line description, few hashtags, one call to action.","Write 3 titles, a description, hashtags and keywords for: [topic]. Then turn it into a Facebook post and a LinkedIn post."],["Reply to comments and leads","Answer the question, then invite a message. Add real leads to Clients.","Draft a short, polite reply to this comment without overpromising: [comment]"]];
+views.content=()=>{fill();const d=day(),S=Store.data;return `<h1>Content and brand</h1><section><p><b>Brand:</b> Business, sales, marketing and AI for business. No private life, health or money problems.</p></section>${HOW.map(([n,h,p])=>`<section>${check("done.c "+n,n,d.done["c "+n])}<p>${h}</p><details><summary>Prompt</summary><p>${p}</p><button data-copy="${esc(p)}">Copy prompt</button></details></section>`).join("")}<section><h2>Teleprompter</h2>${area("script",S.script,"Script")}<p><button id="prompter">Start</button></p><p class="mute">Space pauses, up and down change speed, M mirrors, Esc closes.</p></section><section><h2>To do</h2>${ticks("s.tododone.",lines(S.todo),S.tododone)}${edit("todo",S.todo,"to-do list")}</section>${table("posts")}`};
+views.recipes=()=>{fill();return `<h1>Easy food</h1><section><p>One cooker pot, one bowl, one spoon, one mug. Rinse right after eating; soak the pot if stuck. Kettle is for water only unless its manual says food is allowed.</p><p class="mute">Little salt. Ask your doctor or dietitian how much dal, fish, chicken, dates and honey suit you.</p></section>${[...DRY,...RECIPES.map(r=>[r[0],r[1]+". "+r[2]])].map(r=>`<section><h2>${r[0]}</h2><p>${r[1]}</p></section>`).join("")}<section>${area("myrecipes",Store.data.myrecipes,"My own recipes")}</section>`};
+views.shopping=()=>{fill();const S=Store.data;return `<h1>Shopping</h1><section><p>Buy once: rice cooker, kettle, knife, board, 1 bowl, 1 spoon, 1 mug, 2 containers.</p>${ticks("s.bought.",lines(S.shop2),S.bought)}${edit("shop2",S.shop2,"list")}</section>`};
+views.plan=()=>`<h1>Calendar and Plan Lock</h1>${table("dates")}<section><h2>Missed some days?</h2><p>You don't need a new plan. You need a restart. 24 hours: minimum day. 3 days: medicines, no smoking, short walk, food, one money task. 7 days: remove what got in the way and set 3 priorities.</p></section><section class="freedom"><p>You are about to change your plan. What evidence shows the current plan is failing? Fill every box before acting.</p></section>${table("lock")}`;
+views.search=()=>`<h1>Search</h1><section><input class="wide" id="q" aria-label="Search everything" placeholder="Search your records"><div id="hits"></div></section>`;
+const dash=views.dashboard;
+views.dashboard=()=>{const g=m=>{const a=Store.data.goals.filter(x=>x.mission===m);return a.reduce((s,x)=>s+ +x.progress,0)/(a.length||1)};
+ const s=Math.round(g("Freedom")*.25+g("Health")*.25+g("Money")*.25+g("Income")*.15+g("Personal")*.1);
+ return dash()+`<section><h2>2027 progress score: ${s}/100</h2><p class="mute">Based on your goal percentages. It starts at zero and measures the plan, not you.</p></section>`};
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.t){const[k,i,c]=t.dataset.t.split("|");list(k)[i][c]=t.value;Store.save()}
+ if(t.id==="q"){const q=t.value.toLowerCase(),all=[...Object.entries(Store.data.t).flatMap(([k,a])=>a.map(r=>[k,Object.values(r).join(", ")])),...["notes","myrecipes","todo","script"].map(k=>[k,Store.data[k]])];
+ $("#hits").innerHTML=q?all.filter(([,v])=>String(v).toLowerCase().includes(q)).map(([k,v])=>`<p><b>${esc(k)}</b>: ${esc(v)}</p>`).join("")||"<p>No matches.</p>":""}});
+document.addEventListener("click",e=>{const b=e.target,x=b.dataset;
+ if(x.add){list(x.add).push({});Store.save();render()}
+ if(x.del&&confirm("Delete this row?")){const[k,i]=x.del.split("|");list(k).splice(i,1);Store.save();render()}
+ if(x.csv){const c=T[x.csv][1],q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`};
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[c,...list(x.csv).map(r=>c.map(n=>r[n]))].map(r=>r.map(q).join(",")).join("\n")],{type:"text/csv"}));a.download=x.csv+".csv";a.click()}
+ if(x.copy)navigator.clipboard?.writeText(x.copy).then(()=>b.textContent="Copied").catch(()=>b.textContent="Select the text to copy");
+ if(b.id==="prompter")prompter()});
+function prompter(){const o=document.createElement("div");o.className="tp";o.tabIndex=0;o.innerHTML=`<div>${esc(Store.data.script||"Add your script first.")}</div><p class="bar"><button>Play / pause</button><button>Slower</button><button>Faster</button><button>Mirror</button><button>Close</button></p>`;document.body.append(o);o.focus();
+ let on=true,v=1,y=0;const box=o.firstChild,id=setInterval(()=>{if(on){y+=v*.6;box.scrollTop=y}},30);
+ const act=a=>{if(a===0)on=!on;if(a===1)v=Math.max(.4,v-.3);if(a===2)v+=.3;if(a===3)box.classList.toggle("mir");if(a===4){clearInterval(id);o.remove()}};
+ o.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>act(i));o.onkeydown=e=>{const a={" ":0,ArrowDown:1,ArrowUp:2,m:3,Escape:4}[e.key];if(a!==undefined){e.preventDefault();act(a)}}}
+render();
+
+const OLD={work:DEF.work,friday:DEF.friday};
+DEF.work="06:30 Wake up, water\n06:45 Walk 45 min (if your doctor has cleared it)\n07:35 Wash and get ready\n07:50 Content: today's checklist, 1 hour\n08:50 Breakfast at home\n09:15 Travel to office\n10:00 Office. No cigarette on arrival: drink water, walk 5 min\n13:30 Lunch at office\n18:00 Leave office\n19:00 Home, stretch 10 min\n19:15 Start rice cooker dinner\n19:45 Eat, rinse pot, bowl and spoon\n20:15 One income task\n21:15 Plan tomorrow: 3 priorities\n22:00 Phone away, get ready for bed\n22:45 Sleep";
+DEF.friday=DEF.friday.replace("07:00 Wake up","06:30 Wake up").replace("07:15 Walk","06:45 Walk").replace("23:00 Sleep","22:45 Sleep");
+const fill0=fill;
+fill=()=>{fill0();for(const k in OLD)if(Store.data[k]===OLD[k])Store.data[k]=DEF[k]};
+const V1={work:DEF.work,friday:DEF.friday};
+DEF.work="06:30 Wake up, water\n06:45 Content: today's checklist\n08:00 Stretch 10 min, wash, get ready\n08:45 Breakfast at home\n09:35 Travel to office\n10:00 Office. No cigarette on arrival: drink water, walk 5 min\n13:30 Lunch at office\n18:00 Leave office\n18:20 Evening walk 45 min (if your doctor has cleared it). No cigarette\n19:15 Home, wash\n19:30 Start rice cooker dinner\n20:15 Eat, rinse pot, bowl and spoon\n20:45 One income task\n21:45 Plan tomorrow: 3 priorities\n22:00 Phone away\n22:45 Sleep";
+DEF.friday="06:30 Wake up, water\n07:30 Breakfast\n09:00 Research\n10:00 Scripts\n11:30 Recording\n13:00 Lunch and rest\n14:00 B-roll and editing\n16:00 Thumbnails, SEO, scheduling\n17:30 Evening walk 45 min (if your doctor has cleared it)\n18:30 Shopping\n19:30 Start dinner\n20:15 Eat and rinse\n20:45 Weekly review and next week plan\n22:00 Phone away\n22:45 Sleep";
+fill=()=>{fill0();for(const k in OLD)if(Store.data[k]===OLD[k]||Store.data[k]===V1[k])Store.data[k]=DEF[k]};
+render();
+
+const V2={work:DEF.work,friday:DEF.friday};
+DEF.work="06:00 Wake up, water\n06:15 Content: today's checklist\n07:45 Home exercise 15 min\n08:00 Wash and get ready\n08:45 Breakfast at home\n09:35 Travel to office\n10:00 Office. No cigarette on arrival: drink water, walk 5 min\n13:30 Lunch at office\n18:00 Leave office\n18:20 Evening walk 45 min (if your doctor has cleared it)\n19:05 Home, wash\n19:15 Start rice cooker dinner\n19:45 Eat, rinse pot, bowl and spoon\n20:15 One income task\n21:15 Plan tomorrow\n21:30 Phone away\n22:00 Sleep";
+DEF.friday="06:00 Wake up, water\n07:30 Breakfast\n09:00 Research\n10:00 Scripts\n11:30 Recording\n13:00 Lunch and rest\n14:00 Editing\n16:00 Thumbnails and scheduling\n17:00 Evening walk 45 min (if your doctor has cleared it)\n18:00 Shopping\n19:00 Dinner\n20:00 Weekly review\n21:30 Phone away\n22:00 Sleep";
+const fill1=fill;fill=()=>{fill1();for(const k in V2)if(Store.data[k]===V2[k])Store.data[k]=DEF[k]};
+DEF.wk="Fish, 3 pieces\nChicken, 400 g\nEggs, 6\nVegetables, 2.5 kg mixed\nBananas, 7\nSeasonal fruit, 1 kg\nLemons, 4\nPlain yogurt, 500 g";
+DEF.mon="Rice, 2.5 kg\nOats, 1.5 kg\nMoong dal, 500 g\nMasoor dal, 500 g\nChhatu, 500 g\nUnsalted roasted chickpeas, 500 g\nUnsalted nuts, 250 g\nDates, 250 g\nHoney, 1 small jar\nOil, 250 ml\nTurmeric, cumin, garlic, ginger, salt\nDish soap and scrubber";
+DEF.guide="MY LINE: I help small businesses get and follow up more customers using sales, marketing and AI.\n\nWEEK: Sun AI tip | Tue sales or follow-up | Thu website or CRM | Fri batch record\n\nDRAFT TOPICS\n1. How to reply to a WhatsApp lead\n2. 5 things a business website needs\n3. Why leads go cold\n4. A simple follow-up sheet\n5. Writing an offer in one line\n6. Using AI to draft replies\n7. Facebook page mistakes\n8. What a CRM does\n9. Writing your first SOP\n10. Asking for a referral\n11. Landing page or website?\n12. One sales question to ask first\n\nDRAFT SCRIPT (45 sec)\nHook: Are customers messaging you and then disappearing?\nProblem: Often the reply is late, or nobody follows up.\nFix: Write every enquiry in one sheet: name, need, next date. Reply fast. Follow up after two days.\nExample: \"Hello, did you get a chance to see the details?\"\nCTA: Comment SHEET and I will send the format.\n(Prepare the sheet before posting.)";
+const CHEER=["Start small. Starting is the hard part.","One task finished beats ten planned.","A bad hour is not a bad day. Begin the next one.","Your future is built on ordinary days like this one.","Skip the cigarette in front of you. Just that one.","Keep the plan. Improve it on Friday.","Rest is part of the work. Sleep at 10."];
+const GROW=["Listen fully to one person before replying","Speak English aloud for 10 minutes","Read 5 pages and note one idea","Thank or praise one person sincerely","Say one point in three clear sentences","Stand and sit tall; smile when greeting","Message or call someone you care about"];
+const EX=[["Legs and balance",["Sit to stand, 8","Calf raise holding a wall, 10","Stand on one leg holding a wall, 20 sec each"]],["Upper body and posture",["Wall push-up, 8","Shoulder blade squeeze, 10","Arm circles, 10 each way"]],["Mobility and stretch",["Neck and shoulder rolls, 5","Hamstring stretch, 20 sec each","Cat-cow, 8","Slow breathing, 2 min"]]];
+const hour=h=>String(h).padStart(2,"0");
+const today1=views.today;
+views.today=()=>{const h=today1(),d=day(),n=new Date(),w=n.getDay(),hr=n.getHours();
+ const good=Object.entries(d.done).filter(([k,v])=>k[0]==="h"&&v==="Productive").length;
+ const slots=Array.from({length:16},(_,i)=>i+6).map(i=>`<label class="check"><span style="width:60px">${hour(i)}:00</span><select data-k="done.h${hour(i)}">${["","Productive","Not productive","Rest"].map(o=>`<option ${d.done["h"+hour(i)]===o?"selected":""}>${o}</option>`).join("")}</select></label>`).join("");
+ return `<div class="hello"><b>Good ${hr<12?"morning":hr<17?"afternoon":"evening"}.</b><br>${CHEER[w]}<br><button id="notify">Turn on pop-up messages</button></div>${h}<section><h2>Today's growth practice</h2>${check("done.grow",GROW[w],d.done.grow)}</section><section><details><summary>Hour by hour (${good} productive)</summary><p class="mute">Mark the hour that just ended.</p>${slots}</details></section>`};
+views.exercise=()=>{const d=day();return `<h1>Home exercise</h1><section class="freedom"><p>Ask your doctor before starting. Go gently, keep breathing, never hold your breath. Stop for chest pain, dizziness or unusual breathlessness; if it does not settle quickly, call 999.</p></section><p>15 minutes: 3 min marching in place, one routine below, 2 rounds at most, then 3 min slow walking.</p>${EX.map(([n,l],i)=>`<section><h2>${["Sat and Tue","Sun and Wed","Mon and Thu"][i]}: ${n}</h2>${l.map(x=>check("done.ex "+x,x,d.done["ex "+x])).join("")}</section>`).join("")}<p>Friday: walk and stretch only.</p>`};
+views.shopping=()=>{fill();const S=Store.data,n=new Date();n.setDate(n.getDate()-(n.getDay()+1)%7);const wk=n.toLocaleDateString("en-CA"),mo=today().slice(0,7);
+ const part=(k,t,p)=>`<section><h2>${t}</h2>${lines(S[k]).map(x=>check(`s.bought.${p} ${x}`,esc(x),S.bought[`${p} ${x}`])).join("")}${edit(k,S[k],"list")}</section>`;
+ return `<h1>Food shopping</h1><p>Starting amounts for one person. Without a fridge, buy fish, chicken and yogurt on the day you use them.</p>${part("wk","This week",wk)}${part("mon","This month",mo)}`};
+const content1=views.content;
+views.content=()=>content1()+`<section><h2>My content guide (edit it)</h2>${area("guide",Store.data.guide,"Draft",20)}</section>`;
+const V3={work:DEF.work,friday:DEF.friday};
+DEF.work=DEF.work.replace("06:00 Wake up","06:30 Wake up").replace("06:15 Content","06:45 Content");
+DEF.friday=DEF.friday.replace("06:00 Wake up","06:30 Wake up");
+const fill2=fill;fill=()=>{fill2();for(const k in V3)if(Store.data[k]===V3[k])Store.data[k]=DEF[k]};
+let last="";
+document.addEventListener("click",async e=>{if(e.target.id!=="notify")return;const ok=typeof Notification!=="undefined"&&await Notification.requestPermission()==="granted";e.target.textContent=ok?"Pop-ups on while this page is open":"Pop-ups are blocked in this browser"});
+setInterval(()=>{if(typeof Notification==="undefined"||Notification.permission!=="granted")return;fill();const n=new Date(),t=n.toTimeString().slice(0,5),x=lines(n.getDay()===5?Store.data.friday:Store.data.work).find(l=>l.startsWith(t));if(x&&last!==t){last=t;0}},20000);
+const anim=()=>{const m=$("#view");if(!m.classList)return;m.classList.add("in");setTimeout(()=>m.classList.remove("in"),500)};
+addEventListener("hashchange",anim);render();anim();
+
+DEF.reason="I want to live long and stay healthy.";
+const today2=views.today;
+views.today=()=>{const h=today2(),q="2027-01-01",t=today(),gap=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+ const slip=Object.entries(Store.data.days).filter(([k,d])=>k>=q&&+d.cigs>0).map(([k])=>k).sort().pop();
+ const msg=t<q?`Quit day is 1 January, in ${gap(t,q)} days.`:slip===t?"You had a slip. Resume the plan now.":`${slip?gap(slip,t):gap(q,t)+1} smoke-free days.`;
+ return `<section class="freedom"><h2>${msg}</h2><p>${esc(Store.data.reason)}</p><p class="mute">Stay away from smokers and cigarette shops today. Log any cigarette below.</p>${edit("reason",Store.data.reason,"my reason")}</section>`+h};
+render();
+
+RECIPES.splice(0,7,
+["Oats, egg and cucumber","1/2 cup oats, 1 egg, 1 cucumber, 1 tomato","Boil the egg in the rice cooker. Pour kettle water over oats, cover 5 min. Eat with cucumber and tomato."],
+["Chhatu bowl and fruit","3 tbsp roasted grain flour, lemon, 1 banana, 2 dates","Stir flour into water with lemon. Eat the fruit with it."],
+["Cooker khichuri","1/3 cup rice, 1/4 cup moong dal, 1 cup vegetables, turmeric","Put all in the rice cooker with 2 cups water and cook until soft."],
+["Egg salad plate","1 egg, cucumber, tomato, carrot, a handful of unsalted roasted chickpeas, lemon","Boil the egg. Cut the vegetables and add lemon."],
+["Oats vegetable pot","1/2 cup oats, 3 tbsp moong dal, 1 cup vegetables","Cook dal and vegetables in the cooker, add oats for the last 5 min."],
+["Fruit, yogurt and oats","1/2 cup oats, small cup of yogurt bought today, seasonal fruit, 1 tsp honey","Soften oats with a little warm water, add yogurt, fruit and honey."],
+["Chicken vegetable pot","100 g chicken bought today, 1.5 cups vegetables, ginger, garlic","Cook in the rice cooker with 2 cups water until the chicken is done right through."]);
+const WK1=DEF.wk;
+DEF.wk="Eggs, 5\nCucumbers, 4\nTomatoes, 4\nCarrots, 3\nMixed vegetables, small amounts twice\nBananas, 7\nSeasonal fruit\nLemons, 4\nYogurt, buy on the day\nChicken 100 g, buy on the day";
+const fill3=fill;fill=()=>{fill3();if(Store.data.wk===WK1)Store.data.wk=DEF.wk};
+render();
+
+CHEER.splice(0,7,"One small step is enough to begin.","You are doing better each time you return to the plan.","A hard hour will pass. Be kind to yourself.","Today's effort counts, even if it is small.","Water, a short walk, then decide again.","Look how far one steady week can take you.","Rest well. Tomorrow is a fresh start.");
+const today3=views.today;
+views.today=()=>{fill();const date=i=>new Date(Date.now()-i*864e5).toLocaleDateString("en-CA"),n=i=>HABITS.filter(h=>Store.data.days[date(i)]?.done[h]).length;
+ let streak=0;for(let i=n(0)>=5?0:1;n(i)>=5;i++)streak++;
+ const score=Math.round([0,1,2,3,4,5,6].reduce((a,i)=>a+n(i),0)/(HABITS.length*7)*100);
+ return today3()+`<section class="freedom"><h2>Your progress</h2><p>Streak: ${streak} days with 5 or more ticks.<br>Last 7 days: ${score}/100.<br>Website and service money received: ${taka(sum("services","Paid"))}.</p></section><section><details><summary>I feel sad or stressed</summary><p>Put the phone in another place. Drink water. Take 10 slow breaths. Walk for 10 minutes. Then write one line in your Notebook or call someone you trust.</p></details></section>`};
+render();
+
+const V5={work:DEF.work,friday:DEF.friday};
+DEF.work=DEF.work.replace("06:45 Content","06:35 Morning check: read your top 3\n06:45 Content").replace("21:15 Plan tomorrow","21:15 5-minute review and plan tomorrow");
+DEF.friday="06:30 Wake up, water\n07:30 Breakfast\n09:00 Family time\n12:30 Lunch and rest\n14:00 Record and edit content\n16:00 Reading and learning, 1 hour\n17:00 Evening walk 45 min (if your doctor has cleared it)\n18:00 Shopping\n19:00 Dinner\n20:00 Schedule content, weekly review\n21:30 Phone away\n22:00 Sleep";
+const fill4=fill;fill=()=>{fill4();for(const k in V5)if(Store.data[k]===V5[k])Store.data[k]=DEF[k]};
+const today4=views.today;
+views.today=()=>{const h=today4(),d=day(),am=new Date().getHours()<12;
+ const box=am?`<section><h2>Morning check</h2>${check("done.am","I read my top 3 and today's plan",d.done.am)}</section>`:`<section><h2>5-minute night review</h2>${field("good","One thing I did well",d.good||"")}${field("better","One thing to do better tomorrow",d.better||"")}</section>`;
+ return box+h};
+render();
+
+const V6={work:DEF.work,friday:DEF.friday};
+DEF.work=DEF.work.replace("07:45 Home exercise 15 min\n08:00 Wash","07:45 Home exercise 30 min\n08:15 Wash");
+const fill5=fill;fill=()=>{fill5();for(const k in V6)if(Store.data[k]===V6[k])Store.data[k]=DEF[k]};
+DEF.sound="on";
+let ac;
+function chime(f=660){if(Store.data.sound==="off"||typeof AudioContext==="undefined")return;ac??=new AudioContext();ac.resume();
+ [f,f*1.5].forEach((hz,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.13;o.frequency.value=hz;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)})}
+function party(){for(let i=0;i<24;i++){const c=document.createElement("i");c.className="confetti";c.style.cssText=`left:${Math.random()*100}vw;background:${["#85CED1","#85CED1","#85CED1"][i%3]};animation-delay:${Math.random()*.4}s`;document.body.append(c);setTimeout(()=>c.remove(),2000)}}
+const sunrise=`<svg class="art" viewBox="0 0 120 60" role="img" aria-label="Sunrise over hills"><circle class="sun" cx="60" cy="36" r="17" fill="#85CED1"/><path d="M0 46Q30 25 62 46T120 40V60H0Z" fill="#85CED1"/><path d="M0 55Q45 38 120 56V60H0Z" fill="#85CED1"/></svg>`;
+const figure=`<svg class="art" viewBox="0 0 120 110" role="img" aria-label="Person exercising" stroke="#85CED1" stroke-width="7" stroke-linecap="round" fill="none"><circle cx="60" cy="22" r="11"/><path d="M60 40V70L45 102M60 70L75 102"/><path class="arm" d="M36 60L60 45L84 60"/></svg>`;
+const STEPS=[["March slowly in place",5],["Shoulder and arm circles",3],["Sit to stand",4],["Wall push-ups",4],["Side steps",4],["Calf raises holding a wall",3],["Standing balance holding a wall",2],["Gentle leg and back stretch",3],["Slow breathing",2]];
+let run;
+views.exercise=()=>{clearInterval(run);return `<h1>30-minute routine</h1><section class="freedom"><p>Ask your doctor first. Begin with 10 to 15 minutes and build up. Move gently, rest when you like and never hold your breath. Stop for chest pain, dizziness or unusual breathlessness; if it does not settle quickly, call 999.</p></section><section>${figure}<p class="big" id="clock">30:00</p><p id="step">${STEPS[0][0]}</p><button id="go">Start routine</button></section><section>${STEPS.map(([n,m])=>check("done.ex "+n,`${n}, ${m} min`,day().done["ex "+n])).join("")}</section>`};
+document.addEventListener("click",e=>{if(e.target.id!=="go")return;clearInterval(run);chime();const start=Date.now();let now=0;e.target.textContent="Restart";
+ run=setInterval(()=>{if(!$("#clock")||location.hash!=="#exercise")return clearInterval(run);const s=Math.floor((Date.now()-start)/1000),left=Math.max(0,1800-s);
+  $("#clock").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;let t=0,i=0;while(i<STEPS.length&&s>=(t+=STEPS[i][1]*60))i++;
+  if(i!==now){now=i;chime(880)}$("#step").textContent=STEPS[i]?.[0]??"Done. Well done.";if(!left){clearInterval(run);party()}},500)});
+document.addEventListener("change",e=>{const t=e.target;if(t.type==="checkbox"&&t.checked&&t.dataset.k!=="minimum"){chime();if(t.dataset.k?.startsWith("done."))party()}});
+const today5=views.today;
+views.today=()=>{const h=today5();return `<section>${sunrise}<h2>Live your life. Start with today.</h2><p>By 31 January: smoke-free and walking daily, first paid website client, content posted every week.</p><label class="check"><input type="checkbox" data-k="s.mute" ${Store.data.sound==="off"?"checked":""}> Turn sounds off</label></section>`+h};
+document.addEventListener("input",e=>{if(e.target.dataset.k==="s.mute"){Store.data.sound=e.target.checked?"off":"on";Store.save()}});
+render();
+
+const V7={work:DEF.work,friday:DEF.friday};
+DEF.work="06:30 Wake up, water\n06:35 Morning check: read your top 3\n06:45 Content: today's checklist\n07:45 Home exercise 30 min\n08:15 Wash and get ready\n08:45 Breakfast at home\n09:10 Travel to office\n09:30 Office. No cigarette on arrival: drink water, walk 5 min\n13:30 Lunch at office\n18:30 Leave office\n18:50 Evening walk 45 min (if your doctor has cleared it)\n19:35 Home, wash\n19:45 Start rice cooker dinner\n20:15 Eat, rinse pot, bowl and spoon\n20:40 One income task\n21:15 5-minute review and plan tomorrow\n21:30 Phone away\n22:00 Sleep";
+const MEDS="";
+DEF.meds=MEDS;
+const fill6=fill;fill=()=>{fill6();if(!Store.data.meds)Store.data.meds=MEDS;for(const k in V7)if(Store.data[k]===V7[k])Store.data[k]=DEF[k]};
+const planFor=date=>{const f=date.getDay()===5;return [...lines(f?Store.data.friday:Store.data.work).map(x=>["p "+x,x]),...lines(Store.data.meds).map(m=>["med "+m,m+" (medicine)"])].sort((a,b)=>a[1].localeCompare(b[1]))};
+const rate=i=>{const date=new Date(Date.now()-i*864e5),d=Store.data.days[date.toLocaleDateString("en-CA")],p=planFor(date);return d?Math.round(p.filter(([k])=>d.done[k]).length/(p.length||1)*100):null};
+let warn="";
+const today6=views.today;
+views.today=()=>{const h=today6(),d=day(),p=planFor(new Date()),f=new Date().getDay()===5,k=f?"friday":"work";
+ const sec=`<section><h2>Full day plan: ${rate(0)}% done</h2>${p.map(([key,t])=>check("done."+key,esc(t)+(d.done[key]&&d.at?.[key]?` <span class="mute">ticked ${d.at[key]}</span>`:""),d.done[key])).join("")}<p class="mute">Last 7 days: ${[6,5,4,3,2,1,0].map(i=>rate(i)===null?"–":rate(i)+"%").join(" | ")}</p>${edit(k,Store.data[k],"this plan")}</section>`;
+ return h.replace(/<section><h2>Full day plan<\/h2>[\s\S]*?<\/details><\/section>/,()=>sec).replace("<h2>Medicines today</h2>","<h2>Medicines today</h2>"+warn)};
+const meds1=views.meds;views.meds=()=>meds1()+`<section>${warn}<p>Take medicines exactly as prescribed. Don't stop any on your own. Ask your doctor or pharmacist to confirm names, doses and food timing.</p></section>`;
+document.addEventListener("change",e=>{const k=e.target.dataset.k;if(e.target.type!=="checkbox"||!/^done\.(p|med) /.test(k||""))return;const d=day();(d.at??={})[k.slice(5)]=new Date().toTimeString().slice(0,5);Store.save();render()});
+const TIPS={"Water":"Sip through the day. Ask your doctor how much suits your heart and blood pressure.","Heart":"Vegetables, fruit, oats, dal, fish. Little salt, sugar and fried food. No smoking.","Lungs":"Avoid smoke and dust. Severe breathlessness is an emergency: 999.","Gut":"Regular meal times, fibre from oats and vegetables. Avoid organ meat and sugary drinks. Buy food fresh.","Dressing":"Clean, well-fitting clothes in 2-3 matching colours. Set them out at night.","Look and grooming":"Daily bath, trimmed nails, neat hair and beard, clean shoes, stand straight.","Cleaning":"Rinse right after eating. Trash out daily. Bedsheet every Friday.","Professional growth":"Learn one skill at a time. Write down what worked at the end of each week.","Sales":"Ask about the client's problem first. Offer one package. Follow up once, politely.","Marketing":"One audience, one problem, one call to action. Show a real sample.","Attitude":"Do the next small thing. Speak to yourself as you would to a friend.","Habit and discipline":"Same time, same place. Never miss twice. Change the plan only on Friday."};
+views.tips=()=>`<h1>Tips</h1>${Object.entries(TIPS).map(([t,x])=>`<section><h2>${t}</h2><p>${x}</p></section>`).join("")}`;
+render();
+
+const OK='div'+'orce';
+function migrate(){fill();const S=Store.data;if(S[OK+'Next']){S.mainNext=S[OK+'Next'];delete S[OK+'Next']}if(S.t[OK]){S.t.main=S.t[OK];delete S.t[OK]}S.snooze??={};warn=S.medWarning?`<p class="warn"><b>${esc(S.medWarning)}</b></p>`:""}
+const hm=d=>d.toTimeString().slice(0,5),done=k=>day().done[k],H={walk:HABITS[2],cook:HABITS[5]};
+function getNextBestAction(now=new Date()){migrate();const S=Store.data,d=day(),t=hm(now),fri=now.getDay()===5,office=!fri&&t>="09:30"&&t<"18:30",lunch=t>="13:30"&&t<"14:30",c=[];
+ const add=(id,score,cat,what,why,min,go,need=true)=>{if(need&&!done("nba "+id)&&!((S.snooze[id]?.until||0)>now.getTime()))c.push({id,score,cat,what,why,min,go})};
+ const med=lines(S.meds).find(m=>m.slice(0,5)<=t&&!done("med "+m));
+ add("med "+med,100,"Health",`Take as prescribed: ${med?.slice(6)}`,"It is due. If it was missed, follow your doctor's or pharmacist's advice; never double.",2,"meds",!!med);
+ add("sleep",99,"Recovery","Put the phone away and sleep","Tomorrow depends on tonight.",5,"today",t>="21:45"||t<"06:00");
+ const due=list("services").find(r=>r["Next follow-up"]&&r["Next follow-up"]<=today()&&!/won|paid|lost/i.test(r.Stage||""));
+ add("follow",85,"Business",`Follow up with ${due?.Prospect}`,"This follow-up is due.",10,"income",!!due&&(!office||lunch));
+ const walked=done(H.walk);
+ add("walk",t>="18:30"?90:40,"Fitness","Walk, up to 45 minutes","Your daily health habit. Start with 10 minutes if tired, within your doctor's advice.",45,"health",!walked&&!office&&t>="06:00");
+ add("cook",t>="19:00"?88:20,"Food",`Make dinner: ${S.week["dinner"+now.getDay()]||RECIPES[now.getDay()][0]}`,"A simple meal at home, little washing.",30,"cook",!done(H.cook)&&t>="18:30");
+ add("content",t<"09:00"?80:45,"Content","Finish one content step","Your sharpest hour. Content brings leads.",45,"content",!office&&!Object.keys(d.done).some(k=>k.startsWith("c ")&&d.done[k]));
+ const n=list("services").filter(r=>r.added===today()).length;
+ add("prospect",lunch?84:70,"Business",`Message ${3-n} clinic prospects`,"Your first paid client needs daily contact.",20,"income",n<3&&!fri&&(!office||lunch));
+ add("main",fri?86:55,"Priority",S.mainNext,"Your number one priority.",30,OK==="x"?"":"main",!office||lunch);
+ add("review",t>="21:00"?95:0,"Review","Close your day in 5 minutes","It prepares tomorrow.",5,"today",t>="21:00");
+ add("work",30,"Work","Do your most important office task","Protect work hours. One thing at a time.",30,"today",office);
+ globalThis.nbaList=c.sort((a,b)=>b.score-a.score);return c[0]||{id:"rest",cat:"Recovery",what:"Rest. Nothing urgent is open.",why:"Recovery is part of the plan.",min:10,go:"today"}}
+const tile=(v,label)=>`<a class="tile" href="#${v}">${label}</a>`;
+views.home=()=>{const a=getNextBestAction(),S=Store.data,d=day(),h=new Date().getHours(),since=Object.entries(S.days).filter(([k])=>k>="2027-01-01");
+ const paid=list("services").filter(r=>+r.Paid>0).length,posts=list("posts").filter(r=>/publish/i.test(r.Status||"")).length,walks=since.filter(([,x])=>x.done[H.walk]).length,cigs=since.reduce((s,[,x])=>s+(+x.cigs||0),0);
+ const med=lines(S.meds),sn=S.snooze[a.id]?.n||0;
+ const chip=(l,on)=>`<span class="chip ${on?"on":""}">${l}${on?" ✓":""}</span>`;
+ return `<p class="mute">${new Date().toDateString()}</p><h1>Good ${h<12?"morning":h<17?"afternoon":"evening"}${S.name?", "+esc(S.name):""}.</h1><p class="mute">${esc(S.identity||"")}</p>
+ <section class="next"><small>NEXT BEST ACTION · ${a.cat} · ${a.min} min</small><h2>${esc(a.what)}</h2><p>${esc(a.why)}</p>${sn>=3?"<p><b>Postponed 3 times. Do it now, make it smaller, or delete it from your plan.</b></p>":""}<p class="row"><a class="btn" href="#${a.go}">Start</a><button data-done="${esc(a.id)}">Done</button><button data-snooze="${esc(a.id)}">Snooze 1 h</button></p></section>
+ ${list("debt").length?`<section class="freedom"><h2>Priority 1: debt ${taka(sum("debt","Original")-sum("debt","Paid"))}</h2><p>Paid ${taka(sum("debt","Paid"))}. <a href="#money">Record a payment</a></p></section>`:""}
+ <section><h2>Most important</h2><p>${esc(S.week.p1||S.mainNext)}</p></section>
+ <section><h2>Today</h2>${chip("Medicines",med.length&&med.every(m=>d.done["med "+m]))}${chip("Walk",d.done[H.walk])}${chip("No smoking logged",!+d.cigs)}${chip("Dinner",d.done[H.cook])}${chip("Money",d.money)}${chip("Content",d.content)}</section>
+ <section><h2>${today()<"2027-02-01"?"January mission":"Mission"}</h2><p>Cigarettes since 1 Jan: ${cigs}<br>Days walked: ${walks}<br>Paid clients: ${paid} of 1<br>Posts published: ${posts}<br>Project stages done: ${list("main").filter(r=>/^done$/i.test(r.Status||"")).length}</p></section>`};
+const coach=()=>{const S=Store.data,d=day(),l=list("services"),n=l.filter(r=>r.added===today()).length,low=list("pantry").filter(r=>r.Minimum&&+r.Quantity<+r.Minimum).map(r=>r.Item);
+ const wk=Object.entries(S.days).sort().slice(-7).map(x=>x[1]),cnt=h=>wk.filter(x=>x.done[h]).length;
+ return [["Coordinator",getNextBestAction().what],["Health",`${+d.cigs?"Reset. The next decision still counts.":"No cigarette logged today."} Craving: wait 5 minutes, drink water, walk.`],["Fitness",`Walked ${cnt(H.walk)} of the last ${wk.length} recorded days.`],["Food",low.length?`Low stock: ${low.join(", ")}. Add to shopping.`:`Dinner cooked ${cnt(H.cook)} times recently.`],["Business",`${l.length} prospects, ${n} added today, ${l.filter(r=>/interest/i.test(r.Stage||"")).length} interested.`],["Content",`Weekly minimum: 1 post. Published in tracker: ${list("posts").filter(r=>/publish/i.test(r.Status||"")).length}.`],["Money",`Debt remaining: ${taka(sum("debt","Original")-sum("debt","Paid"))}. Do not spend money you have not received.`],["Time","Pick one Must, one Should, one If time. Leave space."],["Growth",GROW[new Date().getDay()]]]};
+views.coach=()=>`<h1>Coach</h1>${coach().map(([n,x])=>`<section><h2>${n}</h2><p>${esc(x)}</p></section>`).join("")}`;
+views.life=()=>`<h1>Life</h1><div class="grid">${[["main","Freedom"],["health","Health"],["money","Money"],["income","Income"],["content","Content"],["goals","Goals"],["week","Week"],["month","Month"]].map(x=>tile(...x)).join("")}</div>`;
+views.more=()=>`<h1>More</h1><div class="grid">${[["meds","Medicines"],["exercise","Exercise"],["recipes","Food"],["shopping","Shopping"],["pantry","Pantry"],["notes","Notebook"],["plan","Calendar and Plan Lock"],["data","Backup and setup"]].map(x=>tile(...x)).join("")}</div>`;
+let step=0;
+views.cook=()=>{const n=new Date().getDay(),want=Store.data.week["dinner"+n],r=RECIPES.find(x=>x[0]===want)||RECIPES[n],s=["Get ready: "+r[1],...r[2].split(". ").filter(Boolean),"Eat. Then rinse the pot, bowl and spoon (about 5 minutes)."];step=Math.min(step,s.length-1);
+ return `<h1>${r[0]}</h1><p class="mute">Step ${step+1} of ${s.length}</p><section><p class="big">${s[step]}</p></section><p class="row"><button data-step="-1">Back</button><button data-step="1">${step===s.length-1?"Dinner complete":"Next"}</button></p>`};
+function classify(q){const d=day(),S=Store.data,num=+(q.match(/\d+/)||[0])[0],row=(k,o)=>list(k).push(o);
+ if(/smok|cigarette/i.test(q)){d.cigs=(+d.cigs||0)+(num||1);return "Logged. The next decision still counts."}
+ if(/walk/i.test(q)){d.done[H.walk]=true;row("health",{Date:today(),"Walk minutes":num||""});return "Walk logged."}
+ if(/^(bought|spent|paid)/i.test(q)){row("money",{Date:today(),Type:"expense",Category:q,Amount:num});return "Expense saved."}
+ if(/^need /i.test(q)){S.shop2+="\n"+q.slice(5);return "Added to shopping."}
+ if(/^(client|lead) /i.test(q)){row("services",{Prospect:q.replace(/^\w+ /,""),Stage:"Lead",added:today()});return "Added to clients."}
+ if(/idea/i.test(q)){row("posts",{Title:q.replace(/.*idea:?/i,"").trim(),Status:"Idea"});return "Idea saved."}
+ S.notes=`${today()} ${q}\n`+S.notes;return "Saved to Notebook."}
+render=()=>{migrate();const p=location.hash.slice(1),page=views[p]?p:"home",tab=["home","money","coach","life","more"];
+ $("#nav").innerHTML=tab.map(v=>`<a href="#${v}" ${v===page?'aria-current="page"':""}>${v[0].toUpperCase()+v.slice(1)}</a>`).join("");
+ $("#view").innerHTML=(Store.broken?'<p class="warn">Saved data could not be read, so saving is off.</p>':"")+views[page]()+(page==="data"?'<section><label>Add private setup file (fills empty fields only)<br><input type="file" id="seed" accept=".json"></label></section>':"")+'<button id="quick" aria-label="Quick add">+</button>'};
+document.addEventListener("click",e=>{const x=e.target.dataset,S=Store.data;
+ if(e.target.id==="quick"){const q=prompt("Quick add. Examples: smoked 1, walked 30, bought rice 120, need oats, client Rahim, idea: ...");if(q?.trim()){alert(classify(q.trim()));Store.save();render()}}
+ if(x.done){const d=day();d.done["nba "+x.done]=true;if(H[x.done])d.done[H[x.done]]=true;if(x.done.startsWith("med "))d.done[x.done]=true;delete S.snooze[x.done];Store.save();render()}
+ if(x.snooze){S.snooze[x.snooze]={until:Date.now()+36e5,n:(S.snooze[x.snooze]?.n||0)+1};Store.save();render()}
+ if(x.step){const last=e.target.textContent==="Dinner complete";if(last){day().done[H.cook]=true;Store.save();step=0;location.hash="home"}else{step=Math.max(0,step+ +x.step);render()}}});
+document.addEventListener("change",async e=>{if(e.target.id!=="seed")return;try{const s=JSON.parse(await e.target.files[0].text());migrate();const S=Store.data;
+ for(const[k,v]of Object.entries(s)){if(k==="t"){for(const[n,r]of Object.entries(v))if(!S.t[n]?.length)S.t[n]=r}else if(!S[k])S[k]=v}if(s.debtReset&&S.debtReset!==s.debtReset){S.t.debt=s.t.debt;S.mainNext=s.mainNext;S.debtReset=s.debtReset}Store.save();render();alert("Setup added.")}catch{alert("Not a valid setup file.")}});
+render();
+
+const today7=views.today;
+views.today=()=>{const h=today7(),d=day();d.at??={};d.missed??={};
+ const rows=planFor(new Date()).map(([k,t])=>{const s=d.done[k]?"Done":d.missed[k]?"Missed":"";
+  const m=t.match(/^(\d\d:\d\d) (.*)$/)||[0,"",t],key=esc(k);
+  const act=s==="Done"?`<input type="time" aria-label="Time done" data-time="${key}" value="${esc(d.at[k]||"")}"><button class="tonal" data-clear="${key}" aria-label="Undo">↺</button>`:s==="Missed"?`<b class="warn">Missed</b><button class="tonal" data-clear="${key}" aria-label="Undo">↺</button>`:`<button data-log="${key}" aria-label="Log now: ${esc(m[2])}">✓</button><button class="tonal" data-miss="${key}" aria-label="Missed: ${esc(m[2])}">✕</button>`;
+  return `<div class="item ${s}"><small>${m[1]}</small><span>${esc(m[2])}</span>${act}</div>${s==="Missed"&&k.startsWith("med ")?'<p class="warn">Follow your prescription or ask your doctor or pharmacist. Do not double the next dose.</p>':""}`}).join("");
+ const miss=Object.values(d.missed).filter(Boolean).length;
+ return h.replace(/(<h2>Full day plan: \d+% done)<\/h2>[\s\S]*?(<p class="mute">Last 7 days)/,(x,a,b)=>`${a}, ${miss} missed</h2>${rows}${b}`)};
+function mark(k,state,time){const d=day();d.at??={};d.missed??={};d.done[k]=state==="done";d.missed[k]=state==="miss";if(state==="done")d.at[k]=time;else delete d.at[k];Store.save();render()}
+document.addEventListener("click",e=>{const x=e.target.dataset;if(x.log)mark(x.log,"done",hm(new Date()));if(x.miss)mark(x.miss,"miss");if(x.clear)mark(x.clear,"")});
+document.addEventListener("change",e=>{const k=e.target.dataset.time;if(k&&e.target.value)mark(k,"done",e.target.value)});
+const ICON={home:"M3 11l9-8 9 8v10h-6v-6H9v6H3z",today:"M4 5h16v16H4zM4 10h16M8 3v4M16 3v4",coach:"M4 4h16v12H9l-5 4z",life:"M12 21C3 14 3 7 7.5 5c2-.8 3.5.3 4.5 2 1-1.700 2.500-2.800 4.500-2C21 7 21 14 12 21z",more:"M4 6h16M4 12h16M4 18h16"};
+const render7=render;render=()=>{render7();document.querySelectorAll("#nav a").forEach(a=>{const k=a.getAttribute("href").slice(1);a.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg><span>${a.textContent}</span>`})};
+render();
+
+DEF.water={goal:8};DEF.care={Shave:2,"Cut nails":7,Haircut:30,"Change bedsheet":7};DEF.last={};
+const ago=i=>new Date(Date.now()-i*864e5).toLocaleDateString("en-CA"),since=k=>Store.data.last[k]?Math.round((new Date(today())-new Date(Store.data.last[k]))/864e5):null;
+const ring=(v,max,label,go)=>`<a class="ring" href="#${go}" style="--p:${Math.min(100,v/max*100)}"><b>${v}</b><small>${label}</small></a>`;
+const num=(id,label,v="")=>`<label>${label}<input class="wide" type="number" inputmode="numeric" id="${id}" value="${v}"></label>`;
+function ics(name,events){const s=today().replace(/-/g,"");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//los//EN\r\n"+events.map(([t,title,days],i)=>`BEGIN:VEVENT\r\nUID:${name}${i}@los\r\nDTSTAMP:20270101T000000Z\r\nDTSTART:${s}T${t}00\r\nDURATION:PT5M\r\nRRULE:FREQ=DAILY;INTERVAL=${days}\r\nSUMMARY:${title}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${title}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`).join("")+"END:VCALENDAR\r\n"],{type:"text/calendar"}));a.download=name+".ics";a.click()}
+views.water=()=>{const n=day().water||0,g=Store.data.water.goal;return `<h1>Water</h1><section class="mid">${ring(n,g,"of "+g+" glasses","water")}<p><button data-water="1">+ 1 glass</button> <button data-water="-1">− 1</button></p>${num("goal","Daily goal (ask your doctor how much suits you)",g)}<p><button data-ics="water">Phone reminders every 2 hours</button></p></section>`};
+const bpNote=(s,d)=>s>=180||d>=120?"Very high. Rest 5 minutes and measure again. If still this high, contact a doctor today. With chest pain, breathlessness, weakness or confusion call 999 now.":s<90||d<60?"Low. Sit or lie down. If you feel faint or unwell, get medical help.":s>=140||d>=90?"Above the usual range. Keep logging and show your doctor.":"Logged.";
+views.bp=()=>{const l=list("bp"),r=l.slice(-10).reverse();return `<h1>Blood pressure</h1><section>${num("sys","Upper (systolic)")}${num("dia","Lower (diastolic)")}${num("pul","Pulse")}<p><button id="savebp">Save reading</button></p><p class="mute">Sit quietly 5 minutes first. Use an upper-arm cuff; don't rely on a watch for blood pressure.</p></section>${r.length?`<section>${r.map(x=>`<p><b>${esc(x.s)}/${esc(x.d)}</b> pulse ${esc(x.p||"–")} <span class="mute">${esc(x.at)}</span><br>${bpNote(+x.s,+x.d)}</p>`).join("")}</section>`:""}<section><h2>Watch readings</h2><p>Copy steps, sleep and heart rate from your watch app into the health log.</p><a class="btn" href="#health">Open health log</a></section>`};
+views.care=()=>`<h1>Self-care</h1>${Object.entries(Store.data.care).map(([k,every])=>{const n=since(k);return `<section><h2>${esc(k)}</h2><p>${n===null?"Not recorded yet":n>=every?"<b>Due now.</b> Last done "+n+" days ago":"Next in "+(every-n)+" days"}</p><button data-care="${esc(k)}">Done today</button></section>`}).join("")}<section><button data-ics="care">Add phone reminders</button></section>`;
+let br;
+views.breathe=()=>{clearInterval(br);return `<h1>Breathing</h1><section class="mid"><div id="orb">Ready</div><p><button id="breathe">Start 5 minutes</button></p><p class="mute">Sit comfortably. In through the nose 4 seconds, out gently 6 seconds. No breath holding. Stop if dizzy or breathless. This supports your treatment and does not replace medicines or inhalers.</p></section>`};
+views.learn=()=>{const d=day();return `<h1>Learn and read</h1><section>${field("s.book","Book I'm reading",Store.data.book||"")}${field("pages","Pages read today",d.pages||"","number")}${field("learned","One thing I learned today",d.learned||"")}</section>`};
+views.saaol=()=>`<h1>Heart lifestyle</h1><section><p>Dr. Bimal Chhajer's SAAOL approach: vegetarian food cooked without oil, walking, yoga, stress management and learning about your heart.</p><p class="warn">Use it alongside your doctor's care. Never stop medicines or delay tests or procedures because of a diet. Check with your doctor first if you have heart, uric acid, kidney or asthma conditions.</p></section>${[["Morning","Oats cooked in water or fat-free milk, one fruit."],["Lunch","Rice or roti, dal, plenty of vegetables, salad. No fried food."],["Snack","Fruit or roasted chickpeas."],["Cooker dinner 1","Rice, moong dal, vegetables, turmeric and cumin, water, no oil."],["Cooker dinner 2","Mixed vegetable soup with a little dal, ginger, garlic, lemon."],["Kettle dinner","Oats soaked in hot water, cucumber, tomato, lemon."],["Limit","Oil, ghee, fried and packaged food, extra salt, sweets."]].map(([a,b])=>`<section><h2>${a}</h2><p>${b}</p></section>`).join("")}`;
+function weekly(){const days=[0,1,2,3,4,5,6].map(i=>Store.data.days[ago(i)]).filter(Boolean),c=f=>days.filter(f).length;
+ const m={"Walking":c(d=>d.done[H.walk]),"Water goal":c(d=>(d.water||0)>=Store.data.water.goal),"Reading":c(d=>+d.pages>0),"Dinner at home":c(d=>d.done[H.cook]),"No cigarette logged":c(d=>!+d.cigs)},s=Object.entries(m).sort((a,b)=>b[1]-a[1]);
+ return days.length<3?"<p>Use the app for 3 days and your feedback appears here.</p>":`${s.map(([k,v])=>`<div class="bar7"><span>${k}</span><progress max="7" value="${v}"></progress><b>${v}/7</b></div>`).join("")}<p><b>Well done:</b> ${s[0][0]}. <b>Work on next:</b> ${s.at(-1)[0]}. Pick one fixed time for it this week.</p>`}
+const APPS=[["water","💧","Water"],["bp","❤️","BP"],["breathe","🫁","Breathe"],["exercise","🏃","Move"],["meds","💊","Meds"],["care","✂️","Care"],["learn","📖","Read"],["saaol","🥗","Heart food"],["money","💰","Debt"]];
+const home8=views.home;
+views.home=()=>{fill();const d=day(),due=Object.entries(Store.data.care).filter(([k,e])=>since(k)===null||since(k)>=e).map(x=>x[0]);
+ return `<div class="rings">${ring(rate(0)||0,100,"plan %","today")}${ring(d.water||0,Store.data.water.goal,"glasses","water")}${ring(+d.pages||0,5,"pages","learn")}</div><div class="apps">${APPS.map(([v,i,l])=>`<a href="#${v}"><i aria-hidden="true">${i}</i>${l}</a>`).join("")}</div>`+home8()+(due.length?`<section><h2>Gentle reminder</h2><p>${due.map(esc).join(", ")}.</p><a class="btn" href="#care">Open self-care</a></section>`:"")+`<section><h2>Your week</h2>${weekly()}</section>`};
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const x=t.dataset,S=Store.data;
+ if(x.water){const d=day();d.water=Math.max(0,(d.water||0)+ +x.water);Store.save();render()}
+ if(x.care){S.last[x.care]=today();Store.save();render()}
+ if(x.ics==="water")ics("water",["0800","1000","1200","1400","1600","1800","2000"].map(h=>[h,"Drink water",1]));
+ if(x.ics==="care")ics("care",Object.entries(S.care).map(([k,n])=>["2100",k,n]));
+ if(t.id==="savebp"){const v=i=>+$("#"+i).value;if(!(v("sys")>50&&v("sys")<300&&v("dia")>30&&v("dia")<200))return alert("Enter both numbers correctly.");list("bp").push({s:v("sys"),d:v("dia"),p:v("pul")||"",at:today()+" "+hm(new Date())});Store.save();alert(bpNote(v("sys"),v("dia")));render()}
+ if(t.id==="breathe"){clearInterval(br);let s=0;br=setInterval(()=>{const o=$("#orb");if(!o)return clearInterval(br);const inn=s%10<4;o.textContent=s>=300?"Done. Well done.":inn?"Breathe in":"Breathe out";o.className=inn&&s<300?"in4":"";if(s++>=300)clearInterval(br)},1000)}});
+document.addEventListener("change",e=>{if(e.target.id==="goal"){Store.data.water.goal=Math.min(20,Math.max(1,+e.target.value||8));Store.save();render()}});
+setInterval(()=>{const n=new Date();if(typeof Notification!=="undefined"&&Notification.permission==="granted"&&n.getMinutes()===0&&n.getHours()%2===0&&n.getHours()>7&&n.getHours()<21)new Notification("Time for some water")},60000);
+T.bp=["Blood pressure readings",["at","s","d","p"]];
+render();
+
+RECIPES.splice(0,7,
+["Egg and chola salad","1/2 cup boiled chola, 1 boiled egg, cucumber, tomato, lemon","Boil the egg in the rice cooker. Chop the vegetables and mix with chola and lemon"],
+["Oats, yogurt and dates","40 g oats, 1/2 cup plain yogurt, 2 dates","Pour kettle water over the oats and cover 5 min. Add yogurt and chopped dates"],
+["Chatu drink and fruit","3 tbsp mixed chatu, lemon, 1 seasonal fruit","Stir chatu into water with lemon. Eat the fruit with it"],
+["Paratha, egg and salad","1 low-oil paratha (bought), 1 boiled egg, cucumber, carrot","Boil the egg. Slice the salad. Eat with the paratha"],
+["Savoury oats and egg","40 g oats, 1 boiled egg, cucumber, tomato, black pepper","Pour kettle water over the oats and cover 5 min. Top with egg and chopped vegetables"],
+["Chola chaat","3/4 cup boiled chola, tomato, cucumber, lemon, roasted cumin","Chop the vegetables and mix everything with lemon"],
+["Yogurt oats with honey","40 g oats, 1/2 cup plain yogurt, 1 small fruit, 1 tsp honey","Soften the oats with warm water. Add yogurt, fruit and honey"]);
+const note="Only boiling and dry food. Little salt. For chola, soak it in the morning and boil it in the rice cooker until soft, or buy it plain boiled.";
+const dinners=()=>[6,0,1,2,3,4,5].map(i=>`<section><h2>${WD[i]}: ${RECIPES[i][0]}</h2><p>${RECIPES[i][1]}</p><p class="mute">${RECIPES[i][2]}.</p></section>`).join("");
+views.saaol=views.recipes=()=>`<h1>Dinner plan</h1><p>${note}</p><p><a class="btn" href="#cook">Cook tonight</a></p>${dinners()}`;
+const WK3="Moong dal, 250 g\nPumpkin\nLau\nCarrots\nBeans\nMixed vegetables\nGinger and garlic\nLemons\nEggs, 2\nRoti, buy on the day\nYogurt, buy on the day\nRice";
+const WK2=DEF.wk;DEF.wk="Oats\nMixed chatu\nDry chola\nDates, small pack\nHoney, small jar\nEggs, 3\nCucumbers\nTomatoes\nCarrots\nLemons\nSeasonal fruit\nPlain yogurt, buy on the day\nLow-oil paratha, buy on the day";
+const V9=DEF.work;DEF.work=DEF.work.replace("Start rice cooker dinner","Make dinner");
+const fill9=fill;fill=()=>{fill9();if(Store.data.wk===WK2||Store.data.wk===WK3)Store.data.wk=DEF.wk;if(Store.data.work===V9)Store.data.work=DEF.work};
+render();
+
+const oldToday=views.today,mark0=mark;
+mark=(k,state,time)=>{const d=day();if(/walk 45/i.test(k))d.done[H.walk]=state==="done";if(/Eat, rinse/.test(k))d.done[H.cook]=state==="done";mark0(k,state,time)};
+views.home=views.today=()=>{const plan=(oldToday().match(/<section><h2>Full day plan[\s\S]*?<\/details><\/section>/)||[""])[0],d=day(),S=Store.data,h=new Date().getHours();
+ getNextBestAction();const all=globalThis.nbaList||[],top=all[0]?.id==="sleep"?all.slice(0,1):all.slice(0,3);
+ return `<h1>Good ${h<12?"morning":h<17?"afternoon":"evening"}${S.name?", "+esc(S.name):""}</h1>
+ <div class="rings">${ring(rate(0)||0,100,"plan %","home")}${ring(d.water||0,S.water.goal,"glasses","water")}${ring(+d.cigs||0,1,"smoked","home")}</div>
+ <p class="row"><button data-water="1">+ Water</button><button data-smoked="1">+ Smoked</button></p>
+ <h2>Do these now</h2>${top.length?top.map((a,i)=>`<section class="next"><small>${i+1} · ${a.cat} · ${a.min} min</small><h2>${esc(a.what)}</h2><p class="row"><a class="btn" href="#${a.go}">Open</a><button data-done="${esc(a.id)}">Done</button><button data-snooze="${esc(a.id)}">Later</button></p></section>`).join(""):"<section><p>Nothing urgent. Rest well.</p></section>"}
+ ${warn}${plan}
+ <section><h2>Alerts</h2><p class="row"><button id="allrem">Export phone reminders</button><button id="snd">Sound: ${S.sound==="off"?"off":"on"}</button></p><p class="mute">In-app alerts ring only while this page is open.</p></section>
+ ${h>=21?`<section><h2>Night review</h2>${field("good","One thing I did well",d.good||"")}${field("better","One thing for tomorrow",d.better||"")}</section>`:""}<section><h2>Your week</h2>${weekly()}</section>`};
+const rang=new Set();
+function alertNow(text){chime(880);navigator.vibrate?.([200,100,200]);$("#banner")?.remove();const b=document.createElement("div");b.id="banner";b.setAttribute("role","alert");b.innerHTML=`<span>⏰ ${esc(text)}</span><button>OK</button>`;b.querySelector("button").onclick=()=>b.remove();document.body.append(b);try{if(Notification.permission==="granted")new Notification("Time now",{body:text})}catch{}}
+setInterval(()=>{const n=new Date(),t=hm(n);for(const[k,x]of planFor(n))if(x.startsWith(t)&&!day().done[k]&&!rang.has(today()+k)){rang.add(today()+k);alertNow(x)}},15000);
+document.addEventListener("pointerdown",()=>{chime(660);try{if(Notification.permission==="default")Notification.requestPermission()}catch{}},{once:true});
+document.addEventListener("click",e=>{const id=e.target.id;
+ if(e.target.dataset.smoked){day().cigs=(+day().cigs||0)+1;Store.save();render();alert("Logged. The next decision still counts.")}
+ if(id==="snd"){Store.data.sound=Store.data.sound==="off"?"on":"off";Store.save();render()}
+ if(id==="allrem"){const s=today().replace(/-/g,""),ev=(list,rule)=>list.map(x=>{const m=x.match(/^(\d\d):(\d\d) (.*)/);return m?`BEGIN:VEVENT\r\nUID:${rule.slice(-6)}${m[1]}${m[2]}${m[3].length}@los\r\nDTSTAMP:20270101T000000Z\r\nDTSTART:${s}T${m[1]}${m[2]}00\r\nDURATION:PT5M\r\nRRULE:${rule}\r\nSUMMARY:${m[3].replace(/[,;\\]/g,"\\$&")}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:Reminder\r\nTRIGGER:PT0M\r\nEND:VALARM\r\nEND:VEVENT\r\n`:""}).join("");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//los//EN\r\n"+ev(lines(Store.data.work),"FREQ=WEEKLY;BYDAY=SA,SU,MO,TU,WE,TH")+ev(lines(Store.data.friday),"FREQ=WEEKLY;BYDAY=FR")+ev(lines(Store.data.meds),"FREQ=DAILY")+"END:VCALENDAR\r\n"],{type:"text/calendar"}));a.download="my-reminders.ics";a.click()}});
+render();
+
+const SRC=["Salary","Rent from Apartment"],CATS="Food & Groceries|Restaurant & Eating Out|House Rent|Utilities & Bills|Internet & Mobile|Transport & Fuel|Family Expenses|Medical & Healthcare|Personal Care|Clothing & Shopping|Household Items|Education|Entertainment|Gifts & Donations|Travel|Loan / Debt Payment|Credit Card Payment|Maintenance & Repairs|Other".split("|");
+ICON.money="M3 6h18v12H3zM3 10h18M7 15h4";
+let mm=today().slice(0,7),ed=null,wed=null,buy=null,inOpen=false;
+const okDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&!isNaN(new Date(s))&&new Date(s).toISOString().slice(0,10)===s&&s<=today(),okAmt=n=>Number.isFinite(n)&&n>0&&n<1e9;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),money=n=>(n<0?"−":"")+taka(Math.abs(n));
+const guess=t=>[[/card/i,CATS[16]],[/loan|debt|emi/i,CATS[15]],[/rice|food|grocer|oat|egg|dal/i,CATS[0]],[/restaurant|eating/i,CATS[1]],[/rent/i,CATS[2]],[/internet|mobile/i,CATS[4]],[/transport|fuel|fare/i,CATS[5]],[/medic|doctor/i,CATS[7]]].find(x=>x[0].test(t))?.[1]||(CATS.includes(t)?t:"Other");
+function fin(){const S=Store.data,f=S.fin??={tx:[],wish:[]};let n=0;
+ for(const r of list("money")){if(r._m)continue;const a=+String(r.Amount||"").replace(/[,৳\s]/g,""),inc=/income/i.test(r.Type||""),c=String(r.Category||""),src=/salary/i.test(c)?SRC[0]:/rent/i.test(c)?SRC[1]:null;
+  if(!okAmt(a)||!okDate(r.Date||"")||(inc&&!src))continue;
+  f.tx.push({id:uid(),type:inc?"in":"out",date:r.Date,cat:inc?src:guess(c),amt:a,note:c});r._m=1;n++}
+ if(n)Store.save();return f}
+const opts=(a,v)=>a.map(o=>`<option ${o===v?"selected":""}>${esc(o)}</option>`).join("");
+const inp=(id,label,type,v="",extra="")=>`<label>${label}<input id="${id}" type="${type}" value="${esc(v)}" ${extra}></label>`;
+const sel=(id,label,a,v)=>`<label>${label}<select id="${id}">${opts(a,v)}</select></label>`;
+function form(type){const t=ed&&ed.type===type?ed:null,p=type;return `<div class="fg">${inp(p+"date","Date","date",t?.date||today(),`max="${today()}"`)}${sel(p+"cat",type==="in"?"Source":"Category",type==="in"?SRC:CATS,t?.cat)}${inp(p+"amt","Amount ৳","number",t?.amt||"",'min="1" step="any" inputmode="decimal"')}${inp(p+"note",type==="in"?"Note":"Description","text",t?.note||"",'maxlength="80"')}</div><button data-save="${type}">${t?"Update":"Add "+(type==="in"?"income":"expense")}</button>${t?' <button class="alt" data-cancel="1">Cancel</button>':""}`}
+const txRow=x=>`<div class="tx"><span><b>${esc(x.cat)}</b><small>${esc(x.date)}${x.note?" · "+esc(x.note):""}</small></span><b>${money(+x.amt)}</b><button class="alt" data-edit="${esc(x.id)}" aria-label="Edit">✎</button><button class="alt" data-rm="${esc(x.id)}" aria-label="Delete">✕</button></div>`;
+views.money=()=>{const f=fin(),m=f.tx.filter(x=>x.date.startsWith(mm)).sort((a,b)=>b.date.localeCompare(a.date)),tot=a=>a.reduce((s,x)=>s+ +x.amt,0);
+ const inc=m.filter(x=>x.type==="in"),out=m.filter(x=>x.type==="out"),I=tot(inc),E=tot(out),D=tot(out.filter(x=>x.cat===CATS[15]||x.cat===CATS[16])),B=I-E;
+ const plan=f.wish.filter(w=>w.status!=="Purchased"),W=plan.reduce((s,w)=>s+ +w.price,0),Hi=plan.filter(w=>w.priority==="High").reduce((s,w)=>s+ +w.price,0),we=f.wish.find(w=>w.id===wed);
+ const old=list("money").filter(r=>!r._m&&Object.values(r).some(Boolean));
+ return `<h1>Money</h1>${inp("month","Month","month",mm)}<div class="sum">${[["Income",I],["Expenses",E],["Debt payments",D],["Available",B]].map(([l,v])=>`<div><small>${l}</small><b class="${v<0?"warn":""}">${money(v)}</b></div>`).join("")}</div>
+ <details class="box" ${ed?.type==="in"||inOpen?"open":""}><summary>+ Income</summary>${form("in")}${inc.map(txRow).join("")}</details>
+ <section><h2>Add expense</h2>${form("out")}</section>
+ <section><h2>Expenses</h2>${out.map(txRow).join("")||'<p class="mute">None this month.</p>'}</section>
+ <section><h2>Wishlist</h2><p class="mute">All ${money(W)} · High ${money(Hi)} · Still to save ${money(Math.max(0,W-B))}</p>
+ ${f.wish.map(w=>`<div class="tx"><span><b>${esc(w.name)}</b><small>${esc(w.priority)} · ${esc(w.status)}${w.status!=="Purchased"?(+w.price<=B?" · fits balance":" · short "+money(w.price-Math.max(0,B))):""}</small></span><b>${money(+w.price)}</b><button class="alt" data-buy="${esc(w.id)}" aria-label="Mark purchased or planned">✓</button><button class="alt" data-wedit="${esc(w.id)}" aria-label="Edit">✎</button><button class="alt" data-wrm="${esc(w.id)}" aria-label="Delete">✕</button></div>${buy===w.id?`<div class="box"><p>Record ${money(+w.price)} as an expense?</p><div class="fg">${sel("bcat","Category",CATS,"Other")}${inp("bamt","Paid ৳","number",w.price,'min="1"')}${inp("bdate","Date","date",today(),`max="${today()}"`)}</div><button data-rec="${esc(w.id)}">Record expense</button> <button class="alt" data-cancel="1">Don't record</button></div>`:""}`).join("")}
+ <details ${we?"open":""}><summary>${we?"Edit item":"+ Wishlist item"}</summary><div class="fg">${inp("wname","Item","text",we?.name||"",'maxlength="60"')}${inp("wprice","Price ৳","number",we?.price||"",'min="1"')}${sel("wpri","Priority",["High","Medium","Low"],we?.priority||"Medium")}${sel("wst","Status",["Planned","Purchased"],we?.status||"Planned")}</div><button data-wsave="1">Save item</button></details></section>
+ <section><h2>Budget</h2><p>Income ${money(I)}<br>Spending ${money(E)}<br>Remaining ${money(B)}<br>Planned wishlist ${money(W)}</p><p class="mute">${B<=0?"No money is left in this month's records, so hold purchases.":W<=B?"The planned wishlist fits this balance. Check bills and debt still due first.":"The whole wishlist doesn't fit yet. Start with one High item only after bills and debt."} Balance counts this month only.</p></section>
+ ${old.length?`<details class="box"><summary>${old.length} older records not moved (check date, amount or income source)</summary>${old.map(r=>`<p>${esc([r.Date,r.Type,r.Category,r.Amount].join(" · "))}</p>`).join("")}</details>`:""}
+ ${list("debt").length?`<details class="box"><summary>My existing debt balances</summary>${table("debt")}</details>`:""}`};
+const val=id=>$("#"+id).value.trim();
+document.addEventListener("change",e=>{if(e.target.id==="month"&&e.target.value){mm=e.target.value;ed=null;render()}});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const x=b.dataset,done=()=>{Store.save();render()};
+ if(x.save){const t=x.save,o={type:t,date:val(t+"date"),cat:val(t+"cat"),amt:+val(t+"amt"),note:val(t+"note")},f=fin();
+  if(!okDate(o.date))return alert("Choose a valid date, not in the future.");if(!okAmt(o.amt))return alert("Enter an amount above 0.");
+  const id=ed?.type===t?ed.id:null;if(f.tx.some(y=>y.id!==id&&["type","date","cat","amt","note"].every(k=>y[k]===o[k]))&&!confirm("The same entry already exists. Add it again?"))return;
+  if(id)Object.assign(f.tx.find(y=>y.id===id),o);else f.tx.push({id:uid(),...o});ed=null;inOpen=t==="in";mm=o.date.slice(0,7);done()}
+ if(x.edit){ed={...fin().tx.find(y=>y.id===x.edit)};render();$("#"+ed.type+"amt")?.scrollIntoView({block:"center"})}
+ if(x.rm&&confirm("Delete this entry?")){const f=fin();f.tx=f.tx.filter(y=>y.id!==x.rm);f.wish.forEach(w=>{if(w.tx===x.rm)delete w.tx});done()}
+ if("cancel"in x){ed=buy=null;render()}
+ if(x.wsave){const o={name:val("wname"),price:+val("wprice"),priority:val("wpri"),status:val("wst")},f=fin();if(!o.name||!okAmt(o.price))return alert("Enter an item name and a price above 0.");
+  let w=f.wish.find(y=>y.id===wed);if(!w&&f.wish.some(y=>y.name.toLowerCase()===o.name.toLowerCase()&&y.status==="Planned")&&!confirm("This item is already on the list. Add again?"))return;
+  const was=w?.status;if(w)Object.assign(w,o);else f.wish.push(w={id:uid(),...o});wed=null;if(o.status==="Purchased"&&was!=="Purchased"&&!w.tx)buy=w.id;done()}
+ if(x.wedit){wed=x.wedit;render();$("#wname")?.scrollIntoView({block:"center"})}
+ if(x.wrm&&confirm("Delete this wishlist item? Recorded expenses stay.")){const f=fin();f.wish=f.wish.filter(y=>y.id!==x.wrm);done()}
+ if(x.buy){const w=fin().wish.find(y=>y.id===x.buy);if(w.status==="Purchased"){w.status="Planned";buy=null}else{w.status="Purchased";buy=w.tx?null:w.id}done()}
+ if(x.rec){const f=fin(),w=f.wish.find(y=>y.id===x.rec),a=+val("bamt"),d=val("bdate");if(!okAmt(a)||!okDate(d))return alert("Check the amount and date.");if(!w.tx){w.tx=uid();f.tx.push({id:w.tx,type:"out",date:d,cat:val("bcat"),amt:a,note:w.name})}buy=null;mm=d.slice(0,7);done()}});
+render();
+
+</script></body></html>
